@@ -1,6 +1,8 @@
+@use "colors" as *;
+
 body {
-  background-color: #29262B;
-  color: #FFFFFF;
+  background-color: color(other, background);
+  color: color(text, default);
   margin: 0;
   padding: 0;
 }

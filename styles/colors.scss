@@ -1,0 +1,52 @@
+@use "sass:map";
+$palettes: (
+        bar: (
+                light: #272428,
+                dark: #221F23,
+                border: #00000029,
+        ),
+        card: (
+                light: #3B383E,
+                dark: #353237,
+                border-light: #655E6A,
+                border-dark: #2B282C,
+        ),
+        accent: (
+                default: #67C069,
+        ),
+        text: (
+                default: #FFFFFF,
+        ),
+        other: (
+                background: #29262B,
+        )
+);
+
+@function color($palette-key,$color-key) {
+  @if map.has-key($palettes, $palette-key) {
+    $palette: map.get($palettes, $palette-key);
+
+    @if map.has-key($palette, $color-key) {
+      @return map.get($palette, $color-key);
+    }
+
+    @warn "Unknown color with the key `#{$color-key}` in palette with the key `#{$palette-key}`";
+    @return null;
+  }
+
+  @warn "Unknown palette with the key `#{$palette-key}` in palettes";
+  @return null;
+}
+
+@mixin color-classes {
+  @each $palette-name, $palette in $palettes {
+    @each $color-name, $value in $palette {
+      .text-color-#{$palette-name}-#{$color-name} {
+        color: color($palette-name, $color-name);
+      }
+      .bg-color-#{$palette-name}-#{$color-name} {
+        background-color: color($palette-name, $color-name);
+      }
+    }
+  }
+}
