@@ -18,7 +18,33 @@ body {
 @include minecraft.minecraft-font();
 
 .logo {
+  background-image: linear-gradient(180deg,
+          #648718 0%,
+          #648718 50%,
+          #594117 51%,
+          #997C1D 85%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.5px #9B8B6D;
+
   @include typography.text-style(special, logo);
+  white-space: nowrap;
+
+  // Adds shadow to the logo
+  &::before {
+    background-image: initial;
+    background-clip: initial;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: initial;
+    -webkit-text-stroke: initial;
+
+    content: attr(data-shadow-text);
+    position: absolute;
+    z-index: -1;
+    color: white;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  }
 }
 .nav-bar > li {
   @include typography.text-style(special, nav);
