@@ -1,0 +1,8 @@
+@mixin pixel-takhisis-font {
+  @font-face {
+    font-family: "Pixel Takhisis";
+    font-style: normal;
+    font-weight: 500;
+    src: local('Pixel Takhisis'), url(/fonts/pixel-takhisis/Pixel_Takhisis.otf) format('otf')
+  }
+}

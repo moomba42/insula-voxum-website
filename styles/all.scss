@@ -1,8 +1,25 @@
 @use "colors" as *;
+@use "typography" as typography;
+@use "fonts/inter" as inter;
+@use "fonts/pixel-takhisis" as pixel-takhisis;
+@use "fonts/minecraft" as minecraft;
 
 body {
   background-color: color(other, background);
   color: color(text, default);
   margin: 0;
   padding: 0;
+}
+
+@include typography.typography-tag-styles;
+@include typography.typography-classes;
+@include inter.inter-font();
+@include pixel-takhisis.pixel-takhisis-font();
+@include minecraft.minecraft-font();
+
+.logo {
+  @include typography.text-style(special, logo);
+}
+.nav-bar > li {
+  @include typography.text-style(special, nav);
 }

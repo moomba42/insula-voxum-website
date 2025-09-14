@@ -6,6 +6,7 @@ const app = new Elysia()
     .get("/styles.css", () =>
         new Response(sass.compile("styles/all.scss").css, {headers: {"Content-Type": "text/css"}})
     )
+    .get("/fonts/:file", ({params: {file}}) => Bun.file(`public/fonts/${file}`))
     .listen(3000);
 
 console.log(
