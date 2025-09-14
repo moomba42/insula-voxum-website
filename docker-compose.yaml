@@ -1,0 +1,7 @@
+services:
+  backend:
+    build:
+      context: .
+      no_cache: true
+    ports:
+      - "3001:3000"
