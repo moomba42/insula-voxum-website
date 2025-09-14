@@ -18,6 +18,8 @@ body {
 @include minecraft.minecraft-font();
 
 .logo {
+  width: 100%;
+  text-align: center;
   background-image: linear-gradient(180deg,
           #648718 0%,
           #648718 50%,
@@ -46,6 +48,39 @@ body {
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
   }
 }
-.nav-bar > li {
-  @include typography.text-style(special, nav);
+
+ul.nav-bar {
+  // layout
+  padding: 0.675rem 3rem 1rem 3rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+
+  // visual
+  list-style: none;
+  background: color(bar, light);
+  background: linear-gradient(180deg, color(bar, light) 0%, color(bar, dark) 100%);
+  border: 1px solid color(bar, border);
+
+  & li a {
+    color: color(text, default);
+    @include typography.text-style(special, nav);
+    text-decoration: none;
+    position: relative;
+
+    &:hover {
+      color: color(text, hover);
+    }
+  }
+}
+
+.underline-text {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.content {
+  padding: 2.5rem 3rem;
 }
