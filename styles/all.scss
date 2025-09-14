@@ -1,8 +1,10 @@
+@use "sass:map";
 @use "colors" as *;
 @use "typography" as typography;
 @use "fonts/inter" as inter;
 @use "fonts/pixel-takhisis" as pixel-takhisis;
 @use "fonts/minecraft" as minecraft;
+@use "variables" as *;
 
 body {
   background-color: color(other, background);
@@ -16,6 +18,12 @@ body {
 @include inter.inter-font();
 @include pixel-takhisis.pixel-takhisis-font();
 @include minecraft.minecraft-font();
+
+.root-container {
+  padding: 1rem;
+  max-width: $site-width;
+  margin: 0 auto;
+}
 
 .logo {
   width: 100%;
@@ -49,7 +57,7 @@ body {
   }
 }
 
-ul.nav-bar {
+.nav-bar {
   // layout
   padding: 0.675rem 3rem 1rem 3rem;
   display: flex;
@@ -63,7 +71,7 @@ ul.nav-bar {
   background: linear-gradient(180deg, color(bar, light) 0%, color(bar, dark) 100%);
   border: 1px solid color(bar, border);
 
-  & li a {
+  & a {
     color: color(text, default);
     @include typography.text-style(special, nav);
     text-decoration: none;
@@ -83,4 +91,25 @@ ul.nav-bar {
 
 .content {
   padding: 2.5rem 3rem;
+}
+
+@media #{map.get($media-queries, tablet)} {
+  .logo {
+    font-size: 10vw;
+  }
+}
+
+@media #{map.get($media-queries, phone)} {
+  html {
+    font-size: 12px;
+  }
+  .content {
+    padding: 2rem 1rem;
+  }
+  .nav-bar {
+    padding: 0.675rem 1rem 1rem 1rem;
+  }
+  .logo {
+    font-size: 9vw;
+  }
 }
