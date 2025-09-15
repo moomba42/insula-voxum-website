@@ -93,6 +93,52 @@ body {
   padding: 2.5rem 3rem;
 }
 
+.status-border {
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(180deg, color(card, border-light) 0%, color(card, border-dark) 100%);
+}
+
+.status-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  padding: 1rem;
+
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, color(card, light) 0%, color(card, dark) 100%);
+
+  & .status-content {
+    flex: 1;
+  }
+}
+
+.server-icon-border {
+  padding: 2px;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, color(card, border-dark) 0%, color(card, border-light) 100%);
+  width: 6rem;
+  height: 6rem;
+
+  & > img {
+    border-radius: 0.4rem;
+    max-width: 6rem;
+    max-height: 6rem;
+  }
+}
+
+.status-online {
+  background-color: color(accent, default);
+  border-radius: 0.5rem;
+  text-align: center;
+  min-width: 7rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.1875rem;
+  @include typography.text-style(special, status);
+}
+
 .player-display {
   display: flex;
   flex-direction: row;
