@@ -111,6 +111,7 @@ body {
   flex-wrap: nowrap;
   gap: 1.5rem;
   padding: 1rem;
+  position: relative;
 
   border-radius: 0.9rem;
   background: linear-gradient(180deg, color(card, light) 0%, color(card, dark) 100%);
@@ -141,7 +142,10 @@ body {
   text-align: center;
   min-width: 7rem;
   padding-top: 0.3rem;
-  padding-bottom: 0.1rem;
+  padding-bottom: 0.2rem;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
   @include typography.text-style(special, status);
 }
 
@@ -185,6 +189,10 @@ body {
   .logo {
     font-size: 10vw;
   }
+  .status-online {
+    min-width: initial;
+    padding: 0.2rem 0.4rem;
+  }
 }
 
 @media #{map.get($media-queries, phone)} {
@@ -199,5 +207,9 @@ body {
   }
   .logo {
     font-size: 9vw;
+  }
+  .status-online {
+    min-width: initial;
+    padding: 0.2rem 0.4rem;
   }
 }
