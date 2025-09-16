@@ -75,6 +75,10 @@ body {
   background: linear-gradient(180deg, color(bar, light) 0%, color(bar, dark) 100%);
   border: 1px solid color(bar, border);
 
+  & :nth-child(2) {
+    margin-left: 7%; // evens out the "gallery" entry to be in the center
+  }
+
   & a {
     color: color(text, default);
     @include typography.text-style(special, nav);
@@ -167,11 +171,15 @@ body {
 }
 
 .player-display {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 6rem;
+  row-gap: 6rem;
+  //display: flex;
+  //flex-direction: row;
+  //flex-wrap: wrap;
+  //justify-content: space-around;
+  //gap: 6rem;
 }
 
 .player-entry {
@@ -179,6 +187,11 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 1.25rem;
+
+  & img {
+    max-width: 100%;
+    max-height: 300px;
+  }
 }
 
 .player-name {
@@ -193,11 +206,17 @@ body {
     min-width: initial;
     padding: 0.2rem 0.4rem;
   }
+  .player-display {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media #{map.get($media-queries, phone)} {
   html {
     font-size: 12px;
+  }
+  .root-container {
+    padding: 0;
   }
   .content {
     padding: 2rem 1rem;
@@ -211,5 +230,11 @@ body {
   .status-online {
     min-width: initial;
     padding: 0.2rem 0.4rem;
+  }
+  .nav-bar :nth-child(2) {
+    margin-left: 10%; // evens out the "gallery" entry to be in the center
+  }
+  .player-display {
+    grid-template-columns: 1fr;
   }
 }

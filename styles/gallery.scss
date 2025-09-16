@@ -100,8 +100,8 @@
   }
 
   #gallery-overlay-image {
-    max-width: 80vw;
-    max-height: 80vh;
+    max-width: 90vw;
+    max-height: 70vh;
   }
 
   #gallery-overlay-title {
@@ -135,6 +135,9 @@
   }
 
   @media #{map.get($media-queries, phone)} {
+    .gallery {
+      padding: 0 1rem;
+    }
     #gallery-overlay-title {
       max-width: initial;
       font-size: 5vw;
