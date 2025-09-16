@@ -1,4 +1,8 @@
+@use "sass:map";
 @use "colors" as *;
+@use "variables" as *;
+@use "typography" as typography;
+@use "mixins" as mixins;
 
 @mixin content {
   .gallery {
@@ -16,6 +20,7 @@
       margin: 0;
       position: relative;
       cursor: pointer;
+      user-select: none;
       transform: scale(1);
       transition: transform 0.2s;
 
@@ -31,7 +36,7 @@
         aspect-ratio: 1 / 1;
         object-fit: cover;
         width: 100%;
-        border-radius: 1rem;
+        border-radius: 5.5%;
       }
 
       &::before {
@@ -58,6 +63,81 @@
         opacity: 0;
         transition: opacity 0.2s;
       }
+    }
+  }
+
+  #gallery-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.87);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.2s;
+    pointer-events: auto;
+
+    &.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .gallery-overlay-controls {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 3rem;
+
+    width: 100%;
+    padding: 0.75rem;
+    box-sizing: border-box;
+  }
+
+  #gallery-overlay-image {
+    max-width: 80vw;
+    max-height: 80vh;
+  }
+
+  #gallery-overlay-title {
+    max-width: 80vw;
+    background: linear-gradient(180deg, white 0%, rgba(150, 150, 150, 1) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    @include typography.text-style(special, title);
+  }
+
+  #gallery-overlay-sub {
+    @include typography.text-style(paragraph, normal);
+  }
+
+  #gallery-map-link {
+    @include mixins.icon-label-after("/public/images/icons/ext-link.svg");
+    @include mixins.clickable-icon-label();
+  }
+
+  #gallery-close {
+    @include mixins.icon-label-after("/public/images/icons/close.svg");
+    @include mixins.clickable-icon-label();
+  }
+
+  @media #{map.get($media-queries, tablet)} {
+    #gallery-overlay-title {
+      max-width: initial;
+      font-size: 5vw;
+    }
+  }
+
+  @media #{map.get($media-queries, phone)} {
+    #gallery-overlay-title {
+      max-width: initial;
+      font-size: 5vw;
     }
   }
 }

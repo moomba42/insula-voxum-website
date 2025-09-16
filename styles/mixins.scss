@@ -1,0 +1,59 @@
+@use "sass:color";
+@use "colors" as *;
+
+@mixin icon-label-after($url) {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  &::after {
+    content: " ";
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: color(text, default);
+    -webkit-mask-image: url($url);
+    mask-image: url($url);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+}
+
+@mixin clickable-icon-label($default-color: color(text, default), $hover-color: color(text, hover)) {
+  cursor: pointer;
+
+  color: $default-color;
+  &::after {
+    background-color: $default-color;
+  }
+
+  &:hover {
+    color: $hover-color;
+
+    &::after {
+      background-color: $hover-color;
+    }
+  }
+}
+
+@mixin scrollbar($background-color: color(other, background)) {
+  ::-webkit-scrollbar {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: $background-color;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 1px;
+    background: color.adjust(#a5a5a5, $lightness: -30%, $saturation: -5%);
+    border: 4px solid $background-color;
+    cursor: all-scroll;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a5a5a5;
+  }
+}

@@ -6,6 +6,9 @@
 @use "fonts/minecraft" as minecraft;
 @use "gallery" as gallery;
 @use "variables" as *;
+@use "mixins" as mixins;
+
+@include mixins.scrollbar();
 
 body {
   background-color: color(other, background);
@@ -13,7 +16,6 @@ body {
   margin: 0;
   padding: 0;
 }
-
 @include typography.typography-tag-styles;
 @include typography.typography-classes;
 @include inter.inter-font();
@@ -40,7 +42,7 @@ body {
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0.5px #9B8B6D;
 
-  @include typography.text-style(special, logo);
+  @include typography.text-style(special, title);
   white-space: nowrap;
 
   // Adds shadow to the logo

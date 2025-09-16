@@ -3,7 +3,6 @@
     <title>Insula Voxum</title>
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0"/>
     <link rel="stylesheet" href="styles.css"/>
-    <script src="/public/js/gallery.js" defer></script>
 </head>
 <body>
 <div class="root-container">
@@ -14,20 +13,33 @@
         <li><a href="/members">Members</a></li>
     </ul>
     <ul class="gallery">
-        <li><img src="/public/images/gallery/panorama_1.png" alt="Panorama 1"></li>
-        <li><img src="/public/images/gallery/panorama_1.png" alt="Panorama 1"></li>
-        <li><img src="/public/images/gallery/panorama_2.png" alt="Panorama 2"></li>
-        <li><img src="/public/images/gallery/nether_church.png" alt="Nether church" data-author="Lilithhtilil"></li>
-        <li><img src="/public/images/gallery/nether_portal_1.png" alt="Nether portal" data-author="Lilithhtilil"></li>
-        <li><img src="/public/images/gallery/black_city_1.png" alt="Black city" data-author="killerkubi"></li>
-        <li><img src="/public/images/gallery/black_city_2.png" alt="Black city suburbs" data-author="killerkubi"></li>
-        <li><img src="/public/images/gallery/eugene_library.png" alt="Eugene's Library" data-author="Moomba42"></li>
-        <li><img src="/public/images/gallery/thors_hammer.png" alt="Thor's Hammer" data-author="Moomba42"></li>
-        <li><img src="/public/images/gallery/underground_church.png" alt="Underground Church" data-author="Moomba42"></li>
-        <li><img src="/public/images/gallery/lilith_home.png" alt="Lilith's Home" data-author="Lilithhtilil"></li>
-        <li><img src="/public/images/gallery/moomba42_bedroom.png" alt="Moomba's Bedroom" data-author="Moomba42"></li>
-        <li><img src="/public/images/gallery/ender_dragon_memorial.png" alt="Ender dragon memorial" data-author="Lilithhtilil"></li>
+        <li><img loading="lazy" src="/public/images/gallery/panorama_1.jpg" alt="Panorama 1"></li>
+        <li><img loading="lazy" src="/public/images/gallery/panorama_2.jpg" alt="Panorama 2"></li>
+        <li><img loading="lazy" src="/public/images/gallery/nether_church.jpg" alt="Nether church" data-author="Lilithhtilil"></li>
+        <li><img loading="lazy" src="/public/images/gallery/nether_portal_1.jpg" alt="Nether portal" data-author="Lilithhtilil"></li>
+        <li><img loading="lazy" src="/public/images/gallery/black_city_1.jpg" alt="Black city" data-author="killerkubi"></li>
+        <li><img loading="lazy" src="/public/images/gallery/black_city_2.jpg" alt="Black city suburbs" data-author="killerkubi"></li>
+        <li><img loading="lazy" src="/public/images/gallery/eugene_library.jpg" alt="Eugene's Library" data-author="Moomba42"></li>
+        <li><img loading="lazy" src="/public/images/gallery/thors_hammer.jpg" alt="Thor's Hammer" data-author="Moomba42"></li>
+        <li><img loading="lazy" src="/public/images/gallery/underground_church.jpg" alt="Underground Church" data-author="Moomba42"></li>
+        <li><img loading="lazy" src="/public/images/gallery/lilith_home.jpg" alt="Lilith's Home" data-author="Lilithhtilil"></li>
+        <li><img loading="lazy" src="/public/images/gallery/moomba42_bedroom.jpg" alt="Moomba's Bedroom" data-author="Moomba42"></li>
+        <li><img loading="lazy" src="/public/images/gallery/ender_dragon_memorial.jpg" alt="Ender dragon memorial" data-author="Lilithhtilil"></li>
     </ul>
 </div>
+<div id="gallery-overlay" class="hidden">
+    <div>
+        <div class="gallery-overlay-controls">
+            <p id="gallery-map-link">View in map</p>
+            <p id="gallery-close">Close</p>
+        </div>
+        <img id="gallery-overlay-image" loading="lazy" src="/public/images/gallery/black_city_1.jpg" alt="Black city">
+    </div>
+    <div>
+        <h1 id="gallery-overlay-title">BLACK CITY</h1>
+        <sub id="gallery-overlay-sub">by @killerkubi</sub>
+    </div>
+</div>
+<script src="/public/js/gallery.js"></script>
 </body>
 </html>
