@@ -4,6 +4,7 @@
 @use "fonts/inter" as inter;
 @use "fonts/pixel-takhisis" as pixel-takhisis;
 @use "fonts/minecraft" as minecraft;
+@use "gallery" as gallery;
 @use "variables" as *;
 
 body {
@@ -18,6 +19,7 @@ body {
 @include inter.inter-font();
 @include pixel-takhisis.pixel-takhisis-font();
 @include minecraft.minecraft-font();
+@include gallery.content();
 
 .root-container {
   padding: 1rem;
