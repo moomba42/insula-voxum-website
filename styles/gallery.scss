@@ -21,6 +21,10 @@
 
       &:hover {
         transform: scale(1.02);
+
+        &::after {
+          opacity: 1;
+        }
       }
 
       & img {
@@ -30,7 +34,7 @@
         border-radius: 1rem;
       }
 
-      &::after {
+      &::before {
         position: absolute;
         left: 0;
         top: 0;
@@ -39,6 +43,20 @@
         background-image: url("/public/images/image-border.svg");
         content: " ";
         pointer-events: none;
+      }
+
+      &::after {
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        mix-blend-mode: soft-light;
+        content: " ";
+        border-radius: 1rem;
+        opacity: 0;
+        transition: opacity 0.2s;
       }
     }
   }
