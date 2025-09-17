@@ -168,6 +168,12 @@ a {
   position: relative;
 }
 
+.bluemap-iframe {
+  border: none;
+  width: 100%;
+  height: max(50vh, 300px);
+}
+
 .bluemap-shadow {
   position: absolute;
   top: 0;
@@ -184,11 +190,6 @@ a {
   grid-template-columns: 1fr 1fr 1fr;
   column-gap: 6rem;
   row-gap: 6rem;
-  //display: flex;
-  //flex-direction: row;
-  //flex-wrap: wrap;
-  //justify-content: space-around;
-  //gap: 6rem;
 }
 
 .player-entry {

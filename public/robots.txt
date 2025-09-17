@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /images/
+Disallow: /fonts/
+Disallow: /404
+
+Sitemap: https://insulavoxum.com/sitemap.txt
