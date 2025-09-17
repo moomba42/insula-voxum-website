@@ -3,12 +3,12 @@
     font-family: "Minecraft";
     font-style: normal;
     font-weight: 500;
-    src: local('Minecraft'), url(/public/fonts/minecraft/Minecraft-Medium.otf) format('opentype');
+    src: local('Minecraft'), url(/fonts/minecraft/Minecraft-Medium.otf) format('opentype');
   }
   @font-face {
     font-family: "Minecraft";
     font-style: normal;
     font-weight: 700;
-    src: local('Minecraft'), url(/public/fonts/minecraft/Minecraft-Bold.otf) format('opentype');
+    src: local('Minecraft'), url(/fonts/minecraft/Minecraft-Bold.otf) format('opentype');
   }
 }

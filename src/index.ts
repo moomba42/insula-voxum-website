@@ -1,16 +1,27 @@
-import { Elysia, file } from "elysia";
-import { staticPlugin } from '@elysiajs/static'
-import * as sass from "sass";
+import { Elysia } from "elysia";
+
+const staticHeaders: HeadersInit = {
+    "Cache-Control": "public", // max 1 day private cache
+    "Last-Modified": new Date().toUTCString() // refresh everything every time the server is restarted
+}
+
+const routeMap: { [key: string]: string } = {
+    "/": "/index.html",
+    "/gallery": "/gallery.html",
+    "/members": "/members.html",
+    "/404": "/404.html"
+};
 
 const app = new Elysia()
-    .get("/", () => file("pages/index.html"))
-    .get("/gallery", () => file("pages/gallery.html"))
-    .get("/members", () => file("pages/members.html"))
-    .get("/styles.css", () =>
-        new Response(sass.compile("styles/all.scss").css, {headers: {"Content-Type": "text/css"}})
-    )
-    .get("/favicon.ico", () => file("public/favicon.ico"))
-    .use(staticPlugin())
+    .get("*", async (context) => {
+        const path = routeMap[context.path] ?? context.path;
+        const file = Bun.file("public"+path);
+        if(await file.exists()) {
+            return new Response(file, {headers: staticHeaders});
+        } else {
+            return context.redirect("/404", 301);
+        }
+    })
     .listen(3000);
 
 console.log(

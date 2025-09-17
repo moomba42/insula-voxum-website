@@ -16,6 +16,15 @@ body {
   margin: 0;
   padding: 0;
 }
+
+a {
+  color: color(text, default);
+
+  &:hover {
+    color: color(text, hover);
+  }
+}
+
 @include typography.typography-tag-styles;
 @include typography.typography-classes;
 @include inter.inter-font();

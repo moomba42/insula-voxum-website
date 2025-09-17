@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts",
-    "build": "bun build --target=bun ./src/index.ts --outfile=./build/index.js"
+    "build": "sass styles/all.scss public/styles.css &&  bun build --target=bun ./src/index.ts --outfile=./build/index.js",
+    "dev": "bun run src/watch.ts"
   },
   "dependencies": {
-    "@elysiajs/static": "1.4.0",
     "elysia": "1.4.4",
     "sass": "1.92.1"
   },

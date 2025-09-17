@@ -1,17 +1,3 @@
-// <div id="gallery-overlay">
-//     <div>
-//         <div class="gallery-overlay-controls">
-//             <p id="gallery-map-link">View in map</p>
-//             <p id="gallery-close">Close</p>
-//         </div>
-//         <img id="gallery-overlay-image" src="/public/images/gallery/black_city_1.png" alt="Black city">
-//     </div>
-//     <div>
-//         <h1 id="gallery-overlay-title">BLACK CITY</h1>
-//         <sub id="gallery-overlay-sub">by @killerkubi</sub>
-//     </div>
-// </div>
-
 const galleryOverlay = document.getElementById('gallery-overlay');
 const galleryOverlayImage = document.getElementById('gallery-overlay-image');
 const galleryOverlayTitle = document.getElementById('gallery-overlay-title');

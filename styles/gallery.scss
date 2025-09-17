@@ -45,7 +45,7 @@
         top: 0;
         right: 0;
         bottom: 0;
-        background-image: url("/public/images/image-border.svg");
+        background-image: url("/images/image-border.svg");
         content: " ";
         pointer-events: none;
       }
@@ -118,12 +118,12 @@
   }
 
   #gallery-map-link {
-    @include mixins.icon-label-after("/public/images/icons/ext-link.svg");
+    @include mixins.icon-label-after("/images/icons/ext-link.svg");
     @include mixins.clickable-icon-label();
   }
 
   #gallery-close {
-    @include mixins.icon-label-after("/public/images/icons/close.svg");
+    @include mixins.icon-label-after("/images/icons/close.svg");
     @include mixins.clickable-icon-label();
   }
 
