@@ -9,6 +9,7 @@ const app = new Elysia()
     .get("/styles.css", () =>
         new Response(sass.compile("styles/all.scss").css, {headers: {"Content-Type": "text/css"}})
     )
+    .get("/favicon.ico", () => file("public/favicon.ico"))
     .use(staticPlugin())
     .listen(3000);
 
