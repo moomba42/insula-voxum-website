@@ -148,7 +148,7 @@ a {
   }
 }
 
-.status-online {
+.status-pill {
   color: white;
   background-color: color(accent, default);
   border-radius: 0.5rem;
@@ -160,6 +160,10 @@ a {
   right: 1rem;
   top: 1rem;
   @include typography.text-style(special, status);
+
+  &.offline {
+    background-color: grey;
+  }
 }
 
 .bluemap {
