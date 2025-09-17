@@ -16,6 +16,7 @@ const galleryOverlay = document.getElementById('gallery-overlay');
 const galleryOverlayImage = document.getElementById('gallery-overlay-image');
 const galleryOverlayTitle = document.getElementById('gallery-overlay-title');
 const galleryOverlaySubtitle = document.getElementById('gallery-overlay-sub');
+const galleryOverlayMapLink = document.getElementById('gallery-map-link');
 
 /**
  * Creates a new gallery entry tied to the given image element
@@ -23,10 +24,11 @@ const galleryOverlaySubtitle = document.getElementById('gallery-overlay-sub');
  * @param imageUrl {string}
  * @param title {string}
  * @param author {string}
+ * @param mapCoords {string}
  */
-const addGalleryEntry = function (element, imageUrl, title, author) {
+const addGalleryEntry = function (element, imageUrl, title, author, mapCoords) {
     element.addEventListener('click', function (event) {
-        openOverlay(imageUrl, title, author);
+        openOverlay(imageUrl, title, author, mapCoords);
     })
 }
 
@@ -43,7 +45,8 @@ const initGallery = function (gallery) {
             const imageUrl = image.src;
             const title = image.alt;
             const author = image.dataset.author;
-            addGalleryEntry(entry, imageUrl, title, author);
+            const mapCoords = image.dataset.mapCoords;
+            addGalleryEntry(entry, imageUrl, title, author, mapCoords);
         }
     }
 }
@@ -53,8 +56,9 @@ const initGallery = function (gallery) {
  * @param imageUrl {string}
  * @param title {string}
  * @param author {string}
+ * @param mapCoords {string}
  */
-const openOverlay = function (imageUrl, title, author) {
+const openOverlay = function (imageUrl, title, author, mapCoords) {
     galleryOverlayImage.src = imageUrl;
     galleryOverlayImage.alt = title;
     galleryOverlayTitle.innerText = title;
@@ -63,6 +67,14 @@ const openOverlay = function (imageUrl, title, author) {
     } else {
         galleryOverlaySubtitle.innerText = "";
     }
+    if(mapCoords) {
+        galleryOverlayMapLink.href = "https://map.insulavoxum.com/#"+mapCoords;
+        galleryOverlayMapLink.style.display = null;
+    } else {
+        galleryOverlayMapLink.href = "#";
+        galleryOverlayMapLink.style.display = "none";
+    }
+
     galleryOverlay.classList.remove("hidden");
 }
 
